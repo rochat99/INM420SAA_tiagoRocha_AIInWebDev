@@ -1,25 +1,26 @@
 /* ---------- Variables ---------- */
 :root {
-  --color-bg-dark: #0b1b33;
-  --color-bg-darker: #081529;
-  --color-accent: #f5a623;
-  --color-text-light: #ffffff;
-  --color-text-muted: #cbd5e1;
-
-  --font-base: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --navy: #0b1b33;
+  --navy-dark: #081529;
+  --accent: #f5a623;
+  --green: #7ed321;
+  --text-light: #ffffff;
+  --text-muted: #c7cfdd;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* ---------- Global Reset ---------- */
+/* ---------- Reset ---------- */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* ---------- Base ---------- */
 body {
-  font-family: var(--font-base);
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-light);
+  background-color: var(--navy);
+  color: var(--text-light);
+  font-family: var(--font);
   line-height: 1.6;
 }
 
@@ -29,92 +30,120 @@ body {
   min-height: 100vh;
 }
 
-/* ---------- Profile Section ---------- */
 .persona__profile {
-  position: relative;
   width: 40%;
+  position: relative;
 }
 
-.persona__image {
+.persona__profile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.persona__intro {
+.persona__headline {
   position: absolute;
-  bottom: 2rem;
   left: 2rem;
-  max-width: 80%;
+  bottom: 2rem;
 }
 
-.persona__name {
+.persona__headline h1 {
   font-size: 3rem;
-  margin-bottom: 0.5rem;
 }
 
-.persona__quote {
+.persona__headline p {
   font-style: italic;
-  color: var(--color-text-muted);
+  color: var(--text-muted);
+  max-width: 260px;
+}
+
+/* ---------- Right Columns ---------- */
+.persona__details {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- About Section ---------- */
+.persona__about {
+  background-color: var(--navy);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 2fr 1.5fr;
+  gap: 2.5rem;
+}
+
+.persona__about h2 {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.about__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+}
+
+.fact__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.literacy {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+}
+
+.dot circle {
+  fill: var(--green);
 }
 
 /* ---------- Content Section ---------- */
 .persona__content {
-  width: 60%;
+  background-color: var(--navy-dark);
   padding: 2.5rem;
-  background: linear-gradient(
-    to bottom,
-    var(--color-bg-dark),
-    var(--color-bg-darker)
-  );
-  overflow-y: auto;
 }
 
-/* ---------- Content Blocks ---------- */
-.content-block {
+.persona__content article {
   margin-bottom: 2rem;
 }
 
-.content-block h2 {
-  color: var(--color-accent);
-  margin-bottom: 0.75rem;
+.persona__content h2 {
+  font-size: 0.85rem;
   text-transform: uppercase;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
 }
 
-.content-block h3 {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-}
-
-.content-block p {
-  margin-top: 0.25rem;
-}
-
-.content-block ul {
+.persona__content ul {
   list-style: none;
   padding-left: 1rem;
 }
 
-.content-block li {
+.persona__content li {
   position: relative;
   margin-bottom: 0.5rem;
 }
 
-.content-block li::before {
+.persona__content li::before {
   content: "•";
+  color: var(--green);
   position: absolute;
   left: -1rem;
-  color: var(--color-accent);
-}
-
-/* ---------- Grid for Facts ---------- */
-.content-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
 }
 
 /* ---------- Responsive ---------- */
@@ -124,7 +153,7 @@ body {
   }
 
   .persona__profile,
-  .persona__content {
+  .persona__details {
     width: 100%;
   }
 
@@ -132,16 +161,7 @@ body {
     height: 60vh;
   }
 
-  .persona__intro {
-    left: 1.5rem;
-    bottom: 1.5rem;
-  }
-
-  .persona__name {
-    font-size: 2.5rem;
-  }
-
-  .content-grid {
+  .persona__about {
     grid-template-columns: 1fr;
   }
 }
