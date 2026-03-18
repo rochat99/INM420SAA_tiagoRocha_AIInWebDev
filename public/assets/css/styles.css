@@ -1,0 +1,298 @@
+/* ─────────────────────────────────────────
+   Design Tokens
+───────────────────────────────────────── */
+:root {
+  --color-bg:           #0d1b2e;
+  --color-surface:      #112240;
+  --color-surface-alt:  #152a4a;
+  --color-accent:       #c8e54a;
+  --color-text:         #e8edf5;
+  --color-text-muted:   #8a9bbf;
+  --color-border:       rgba(200, 229, 74, 0.15);
+
+  --font-display:       'Playfair Display', Georgia, serif;
+  --font-body:          'DM Sans', sans-serif;
+
+  --radius-sm:          6px;
+  --radius-md:          12px;
+  --radius-lg:          20px;
+
+  --shadow-card:        0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ─────────────────────────────────────────
+   Reset & Base
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ─────────────────────────────────────────
+   Persona Card wrapper
+───────────────────────────────────────── */
+.persona-card {
+  width: 100%;
+  max-width: 1100px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-surface);
+}
+
+/* ─────────────────────────────────────────
+   Shared: Section Label (accent heading)
+───────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.85rem;
+}
+
+/* ─────────────────────────────────────────
+   Section 1: Hero
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+.hero__photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.75);
+}
+
+.hero__identity {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2.5rem 2.5rem 2rem;
+  background: linear-gradient(
+    to top,
+    rgba(13, 27, 46, 0.95) 0%,
+    rgba(13, 27, 46, 0.6) 55%,
+    transparent 100%
+  );
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.hero__quote {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  max-width: 38ch;
+}
+
+/* ─────────────────────────────────────────
+   Section 2: About
+───────────────────────────────────────── */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2.25rem 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.about__bio p {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  line-height: 1.75;
+  max-width: 44ch;
+}
+
+/* Stats definition list */
+.about__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.about__stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: 1rem;
+}
+
+.about__stat:last-child {
+  border-bottom: none;
+}
+
+.about__stat dt {
+  font-size: 0.78rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.about__stat dd {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text);
+  text-align: right;
+}
+
+/* Computer literacy dots */
+.dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-surface-alt);
+  border: 1.5px solid var(--color-text-muted);
+}
+
+.dot--filled {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ─────────────────────────────────────────
+   Section 3: Info Grid
+───────────────────────────────────────── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background-color: var(--color-surface-alt);
+}
+
+.info-card {
+  padding: 2rem 2.5rem;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s ease;
+}
+
+.info-card:hover {
+  background-color: rgba(200, 229, 74, 0.03);
+}
+
+/* Remove right border on even cards (right column) */
+.info-card:nth-child(even) {
+  border-right: none;
+}
+
+/* Goals card spans full width */
+.info-card--wide {
+  grid-column: 1 / -1;
+  border-right: none;
+  border-bottom: none;
+}
+
+/* Bullet list items */
+.info-card ul li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.92rem;
+  color: var(--color-text);
+  line-height: 1.65;
+  margin-bottom: 0.55rem;
+}
+
+.info-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.info-card ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* Goals wide card: two-column list on wider screens */
+.info-card--wide ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem 3rem;
+}
+
+/* ─────────────────────────────────────────
+   Responsive
+───────────────────────────────────────── */
+@media (max-width: 700px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    border-right: none;
+  }
+
+  .info-card--wide ul {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    height: 360px;
+  }
+}
