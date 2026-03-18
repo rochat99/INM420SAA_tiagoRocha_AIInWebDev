@@ -1,0 +1,147 @@
+/* ---------- Variables ---------- */
+:root {
+  --color-bg-dark: #0b1b33;
+  --color-bg-darker: #081529;
+  --color-accent: #f5a623;
+  --color-text-light: #ffffff;
+  --color-text-muted: #cbd5e1;
+
+  --font-base: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---------- Global Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  line-height: 1.6;
+}
+
+/* ---------- Layout ---------- */
+.persona {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Profile Section ---------- */
+.persona__profile {
+  position: relative;
+  width: 40%;
+}
+
+.persona__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.persona__intro {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  max-width: 80%;
+}
+
+.persona__name {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.persona__quote {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Content Section ---------- */
+.persona__content {
+  width: 60%;
+  padding: 2.5rem;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-dark),
+    var(--color-bg-darker)
+  );
+  overflow-y: auto;
+}
+
+/* ---------- Content Blocks ---------- */
+.content-block {
+  margin-bottom: 2rem;
+}
+
+.content-block h2 {
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.content-block h3 {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.content-block p {
+  margin-top: 0.25rem;
+}
+
+.content-block ul {
+  list-style: none;
+  padding-left: 1rem;
+}
+
+.content-block li {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.content-block li::before {
+  content: "•";
+  position: absolute;
+  left: -1rem;
+  color: var(--color-accent);
+}
+
+/* ---------- Grid for Facts ---------- */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .persona {
+    flex-direction: column;
+  }
+
+  .persona__profile,
+  .persona__content {
+    width: 100%;
+  }
+
+  .persona__profile {
+    height: 60vh;
+  }
+
+  .persona__intro {
+    left: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .persona__name {
+    font-size: 2.5rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
