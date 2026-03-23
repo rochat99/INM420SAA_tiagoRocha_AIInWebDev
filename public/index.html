@@ -5,96 +5,129 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>User Persona</title>
   <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Font -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 </head>
 
 <body>
+
   <main class="persona">
 
     <!-- Profile Image Section -->
-    <aside class="persona__profile">
-      <img 
-        src="assets/images/UserPersona4-Dark.jpg" 
-        alt="User profile portrait"
-        class="persona__image"
-      />
-      <div class="persona__intro">
-        <h1 class="persona__name">Sarah</h1>
-        <p class="persona__quote">
-          I want to learn what supports are available for my parent.
-        </p>
+    <aside class="persona-profile">
+
+      <img src="assets/images/persona.png" alt="User profile portrait" id="persona-image"/>
+      <div id="persona-intro">
+        <h1>Sarah</h1>
+        <p>I want to learn what supports are available for my parent.</p>
       </div>
+
     </aside>
 
     <!-- Content Section -->
-    <section class="persona__content">
+    <section id="persona-content">
 
-      <article class="content-block">
-        <h2>About</h2>
-        <p>
-          I am a writer at a marketing firm. My mother was recently diagnosed
-          with lung cancer. I would like to help her to navigate the healthcare
-          system and manage her cancer diagnosis.
-        </p>
-      </article>
+      <section id="about-persona">
 
-      <article class="content-block content-grid">
-        <div>
-          <h3>Age</h3>
-          <p>28</p>
+        <article id="about-text">
+
+          <h2>ABOUT</h2>
+          <p>I am a writer at a marketing firm. My mother was recently diagnosed with lung cancer. I would like to help her to navigate the healthcare system and manage her cancer diagnosis.</p>
+
+        </article>
+
+        <article id="stats">
+
+          <div class="info-content">
+            <h3>AGE</h3>
+            <p>28</p>
+          </div>
+
+          <div class="info-content">
+            <h3>OCCUPATION</h3>
+            <p>Copywriter</p>
+          </div>
+
+          <div class="info-content">
+            <h3>LOCATION</h3>
+            <p>Vancouver, BC</p>
+          </div>
+
+          <div class="info-content">
+            <h3>COMPUTER LITERACY</h3>
+            <div id="circle-container">
+              <svg width="10" height="10">
+                <circle cx="5" cy="5" r="5" fill="#b3d236"/>
+              </svg>
+              <svg width="10" height="10">
+                <circle cx="5" cy="5" r="5" fill="#b3d236"/>
+              </svg>
+              <svg width="10" height="10">
+                <circle cx="5" cy="5" r="5" fill="#b3d236"/>
+              </svg>
+              <svg width="10" height="10">
+                <circle cx="5" cy="5" r="5" fill="#b3d236"/>
+              </svg>
+              <svg width="10" height="10">
+                <circle cx="5" cy="5" r="5" fill="#b3d236"/>
+              </svg>
+            </div>
+          </div>
+
+        </article>
+
+      </section>
+
+      <section class="content-section">
+
+        <div id="leftColumn">
+          <article class="content-block">
+            <h2>TASKS</h2>
+            <ul>
+              <li>I want to learn what supports are available for my parent.</li>
+              <li>I want to know what advice I can give my parent.</li>
+            </ul>
+          </article>
+
+          <article class="content-block">
+            <h2>INFLUENCES</h2>
+            <ul>
+              <li>My mom who has cancer.</li>
+              <li>Stigma. I feel like my loved one is being treated as second-class.</li>
+            </ul>
+          </article>
         </div>
-        <div>
-          <h3>Occupation</h3>
-          <p>Copywriter</p>
+        
+        <div id="rightColumn">
+          <article class="content-block">
+            <h2>FEELINGS</h2>
+            <ul>
+              <li>Protective.</li>
+              <li>Powerless due to the “bystander effect”.</li>
+            </ul>
+          </article>
+
+          <article class="content-block">
+            <h2>PAIN POINTS</h2>
+            <ul>
+              <li>Ambiguity around the question of how long my mom will live.</li>
+              <li>Information overload on website.</li>
+            </ul>
+          </article>
+
+          <article class="content-block">
+            <h2>GOALS</h2>
+            <ul>
+              <li>To learn how long my mom will live.</li>
+              <li>To protect and support my mom.</li>
+            </ul>
+          </article>
         </div>
-        <div>
-          <h3>Location</h3>
-          <p>Vancouver, BC</p>
-        </div>
-        <div>
-          <h3>Computer Literacy</h3>
-          <p>● ● ● ● ●</p>
-        </div>
-      </article>
 
-      <article class="content-block">
-        <h2>Tasks</h2>
-        <ul>
-          <li>I want to learn what supports are available for my parent.</li>
-          <li>I want to know what advice I can give my parent.</li>
-        </ul>
-      </article>
-
-      <article class="content-block">
-        <h2>Influences</h2>
-        <ul>
-          <li>My mom who has cancer.</li>
-          <li>Stigma — my loved one is treated as second-class.</li>
-        </ul>
-      </article>
-
-      <article class="content-block">
-        <h2>Feelings</h2>
-        <ul>
-          <li>Protective</li>
-          <li>Powerless due to the “bystander effect”</li>
-        </ul>
-      </article>
-
-      <article class="content-block">
-        <h2>Pain Points</h2>
-        <ul>
-          <li>Uncertainty around life expectancy.</li>
-          <li>Information overload on websites.</li>
-        </ul>
-      </article>
-
-      <article class="content-block">
-        <h2>Goals</h2>
-        <ul>
-          <li>Learn how long my mom will live.</li>
-          <li>Protect and support my mom.</li>
-        </ul>
-      </article>
+      </section>
 
     </section>
   </main>

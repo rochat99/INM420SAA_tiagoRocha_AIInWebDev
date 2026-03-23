@@ -1,12 +1,10 @@
 /* ---------- Variables ---------- */
 :root {
-  --navy: #0b1b33;
-  --navy-dark: #081529;
-  --accent: #f5a623;
-  --green: #7ed321;
-  --text-light: #ffffff;
-  --text-muted: #c7cfdd;
-  --font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --navy: #122138;
+  --navy-dark: #091225;
+  --accent: #f7941f;
+  --green: #b3d236;
+  --brown: #3e2727;
 }
 
 /* ---------- Reset ---------- */
@@ -18,150 +16,205 @@
 
 /* ---------- Base ---------- */
 body {
-  background-color: var(--navy);
-  color: var(--text-light);
-  font-family: var(--font);
+  font-family: "DM Sans", sans-serif;
   line-height: 1.6;
+  height: 100vh;
 }
 
-/* ---------- Layout ---------- */
+h1 {
+  font-size: 60px;
+  color: white;
+}
+
+h2 {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 17px;
+  color: white;
+  font-style: italic;
+  font-weight: 100;
+}
+
+p, li {
+  font-size: 15px;
+  color: white;
+  font-weight: 300;
+}
+
+/* ---------- Persona IMG ---------- */
 .persona {
   display: flex;
-  min-height: 100vh;
+  max-height: 100vh;
 }
 
-.persona__profile {
-  width: 40%;
+.persona-profile {
+  width: 50vw;
+  height: auto;
   position: relative;
 }
 
-.persona__profile img {
+.persona-profile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
-.persona__headline {
+#persona-intro {
   position: absolute;
-  left: 2rem;
-  bottom: 2rem;
+  bottom: 0;
+  text-align: center;
+  padding: 0 60px 50px;
+  z-index: 0;
 }
 
-.persona__headline h1 {
-  font-size: 3rem;
-}
-
-.persona__headline p {
+#persona-intro p {
   font-style: italic;
-  color: var(--text-muted);
-  max-width: 260px;
+  font-size: 20px;
+}
+
+#persona-intro::after{
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(transparent 10%, var(--brown));
+  bottom: 0;
+  z-index: -1;
 }
 
 /* ---------- Right Columns ---------- */
-.persona__details {
-  width: 60%;
+#persona-content {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  background-color: var(--navy);
 }
 
 /* ---------- About Section ---------- */
-.persona__about {
-  background-color: var(--navy);
-  padding: 2.5rem;
+#about-persona {
   display: grid;
-  grid-template-columns: 2fr 1.5fr;
-  gap: 2.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 30px;
+  height: 30vh;
 }
 
-.persona__about h2 {
-  color: var(--accent);
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  margin-bottom: 0.75rem;
-}
-
-.about__facts {
+.info-content {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: 1px white solid;
+  align-items: center;
 }
 
-.fact {
-  display: flex;
-  flex-direction: column;
-}
-
-.fact__label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.literacy {
-  display: flex;
-  gap: 0.4rem;
-  margin-top: 0.25rem;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-}
-
-.dot circle {
-  fill: var(--green);
+#stats {
+  margin-top: 30px;
 }
 
 /* ---------- Content Section ---------- */
-.persona__content {
+.content-section {
   background-color: var(--navy-dark);
-  padding: 2.5rem;
+  height: 70vh;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 60px;
 }
 
-.persona__content article {
-  margin-bottom: 2rem;
+.content-block {
+  padding-bottom: 20px;
 }
 
-.persona__content h2 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
+.content-block h2 {
+  padding-top: 10px;
 }
 
-.persona__content ul {
-  list-style: none;
-  padding-left: 1rem;
+.content-block ul {
+  margin-left: 15px;
 }
 
-.persona__content li {
-  position: relative;
-  margin-bottom: 0.5rem;
-}
-
-.persona__content li::before {
-  content: "•";
+li::marker {
   color: var(--green);
-  position: absolute;
-  left: -1rem;
+  font-size: 20px;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 600px) {
+
+/* ---------- Base ---------- */
+  h1 {
+    font-size: 40px;
+  }
+
+  h2, h3 {
+    font-size: 15px;
+  }
+
+
+  p, li {
+    font-size: 12px;
+  }
+
+  /* ---------- Persona IMG ---------- */
+
   .persona {
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .persona-profile {
+  width: auto;
+  }
+
+  .persona-profile img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  #persona-intro {
+    position: absolute;
+    bottom: 0;
+    text-align: center;
+    padding: 0 20px 20px;
+    z-index: 0;
+  }
+
+  /* ---------- About Section ---------- */
+  #about-persona {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 20px;
+  }
+
+  #stats {
+    margin: 0;
+  }
+
+  /* ---------- Content Section ---------- */
+  .content-section {
+    height: 100%;
+    padding: 30px;
+    display: flex;
     flex-direction: column;
   }
 
-  .persona__profile,
-  .persona__details {
-    width: 100%;
+  .content-block {
+    padding-bottom: 30px;
   }
 
-  .persona__profile {
-    height: 60vh;
-  }
-
-  .persona__about {
-    grid-template-columns: 1fr;
+  li::marker {
+    color: var(--green);
+    font-size: 15px;
   }
 }
